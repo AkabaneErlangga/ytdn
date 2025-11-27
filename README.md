@@ -13,11 +13,18 @@ This is my first browser extension project. Any suggestions are greatly apprecia
 - Mutation observer keeps new incoming chat messages updated.
 - Server flow (proxy): when DOM data is missing, the extension sends the handle to your proxy (`/resolve`), the proxy calls YouTube Data API `channels?part=snippet&forHandle=<handle>`, returns the channel title as display name, and caches it (5-minute in-memory cache on the proxy).
 
-### Quick start (load unpacked)
+### Quick start
 
+#### Load unpacked
 1. Open `chrome://extensions` (or `brave://extensions`, `edge://extensions`).
 2. Enable **Developer mode**.
 3. Click **Load unpacked** and select this folder (the one with `manifest.json`).
+4. Open a YouTube livestream or replay with chat. Refresh after loading the extension.
+
+### Via .crx file
+1. Open `chrome://extensions` (or `brave://extensions`, `edge://extensions`).
+2. Enable **Developer mode**.
+3. Drag and drop YTDN.crx into your browser
 4. Open a YouTube livestream or replay with chat. Refresh after loading the extension.
 
 ### Configuration
