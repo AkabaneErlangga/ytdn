@@ -21,12 +21,6 @@ This is my first browser extension project. Any suggestions are greatly apprecia
 3. Click **Load unpacked** and select this folder (the one with `manifest.json`).
 4. Open a YouTube livestream or replay with chat. Refresh after loading the extension.
 
-### Via .crx file
-1. Open `chrome://extensions` (or `brave://extensions`, `edge://extensions`).
-2. Enable **Developer mode**.
-3. Drag and drop YTDN.crx into your browser
-4. Open a YouTube livestream or replay with chat. Refresh after loading the extension.
-
 ### Configuration
 
 - Proxy URL: set `PROXY_URL` in `background.js`. Defaults to `https://ytdn.akabane.my.id/resolve` (or your own proxy).
