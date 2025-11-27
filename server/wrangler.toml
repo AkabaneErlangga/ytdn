@@ -1,0 +1,6 @@
+name = "yt-displayname-proxy"
+main = "server.ts"
+compatibility_date = "2023-12-01"
+
+[vars]
+# YT_API_KEY is provided as a secret, not stored in this file.
