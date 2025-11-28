@@ -6,6 +6,7 @@ const PORT = process.env.PORT || 8787;
 const CHANNELS_ENDPOINT =
   "https://www.googleapis.com/youtube/v3/channels?part=snippet&forHandle=";
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+const HANDLE_REGEX = /^@?[\p{L}\p{N}\p{M}._-]{3,30}$/u;
 
 const cache = new Map(); // handle -> { expires: number, payload: object }
 
@@ -18,7 +19,13 @@ const sendJson = (res, status, body) => {
 };
 
 const isValidHandle = (handle) =>
-  typeof handle === "string" && /^[A-Za-z0-9._-]{3,30}$/.test(handle);
+  typeof handle === "string" && HANDLE_REGEX.test(handle);
+
+const normalizeHandle = (value) =>
+  value
+    .replace(/^@/, "")
+    .normalize("NFC")
+    .toLowerCase();
 
 const getFromCache = (handle) => {
   const entry = cache.get(handle);
@@ -77,7 +84,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   try {
-    const payload = await resolveHandle(handle.toLowerCase());
+    const payload = await resolveHandle(normalizeHandle(handle));
     sendJson(res, 200, payload);
   } catch (err) {
     console.error("Lookup failed", handle, err);

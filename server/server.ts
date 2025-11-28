@@ -5,6 +5,7 @@ export interface Env {
 const CHANNELS_ENDPOINT =
   "https://www.googleapis.com/youtube/v3/channels?part=snippet&forHandle=";
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+const HANDLE_REGEX = /^@?[\p{L}\p{N}\p{M}._-]{3,30}$/u;
 
 type Payload = {
   displayName: string | null;
@@ -15,7 +16,13 @@ type Payload = {
 const memoryCache = new Map<string, { expires: number; payload: Payload }>();
 
 const isValidHandle = (value: string | null) =>
-  typeof value === "string" && /^[A-Za-z0-9._-]{3,30}$/.test(value);
+  typeof value === "string" && HANDLE_REGEX.test(value);
+
+const normalizeHandle = (value: string) =>
+  value
+    .replace(/^@/, "")
+    .normalize("NFC")
+    .toLowerCase();
 
 const getFromCache = (handle: string) => {
   const entry = memoryCache.get(handle);
@@ -67,7 +74,7 @@ export default {
       return jsonResponse({ error: "invalid_handle" }, 400);
     }
 
-    const normalized = handle.toLowerCase();
+    const normalized = normalizeHandle(handle);
 
     const cached = getFromCache(normalized);
     if (cached) {

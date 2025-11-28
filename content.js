@@ -46,11 +46,15 @@
     return null;
   };
 
-  const normalizeHandle = (raw) => raw.replace(/^@/, "").toLowerCase();
+  const normalizeHandle = (raw) =>
+    raw
+      .replace(/^@/, "")
+      .normalize("NFC")
+      .toLowerCase();
 
   const extractHandle = (authorEl) => {
     const text = authorEl?.textContent || "";
-    const match = text.match(/@([A-Za-z0-9._-]{3,30})/);
+    const match = text.match(/@([\p{L}\p{N}\p{M}._-]{3,30})/u);
     if (match && match[1]) {
       return normalizeHandle(match[1]);
     }

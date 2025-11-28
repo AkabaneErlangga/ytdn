@@ -5,6 +5,12 @@ const ENABLE_KEY = "enabled";
 const memoryCache = new Map(); // handle -> displayName|null
 const inFlight = new Map(); // handle -> Promise<string|null>
 
+const normalizeHandle = (value) =>
+  value
+    .replace(/^@/, "")
+    .normalize("NFC")
+    .toLowerCase();
+
 const readStored = (handle) =>
   new Promise((resolve) => {
     chrome.storage.local.get([STORAGE_KEY], (result) => {
@@ -73,7 +79,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     return;
   }
 
-  const handle = message.handle.toLowerCase();
+  const handle = normalizeHandle(message.handle);
 
   resolveDisplayName(handle).then((displayName) => {
     sendResponse({ displayName });
